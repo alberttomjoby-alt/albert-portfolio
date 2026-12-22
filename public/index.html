@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Albert Tom Joby | Cybersecurity Analyst & Developer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="badge">Available for Opportunities</div>
+    <h1>Albert Tom Joby</h1>
+    <p class="subtitle">
+      BCA Cybersecurity Student | EC-Council Certified SOC Analyst (CSA v2)<br />
+      <span class="subtle-note">Security Operations • VAPT • Digital Forensics • Also discoverable across Google ecosystems &amp; web search</span>
+    </p>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/albert-tom-joby/" target="_blank" rel="noopener noreferrer" class="btn-primary">LinkedIn Profile</a>
+      <a href="#contact" class="btn-secondary">Contact Me</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="about">
+      <h2>About Me</h2>
+      <p>
+        I am a BCA in Cybersecurity student at Kristu Jayanti Deemed to be University, Bengaluru, with hands-on training in SOC operations, SIEM log analysis, vulnerability assessment, penetration testing (VAPT), and digital forensics. Beyond security, I work in business development at Ekamarga Ventures Home Automations and co-founded The Mark Nest, a digital marketing and videography agency serving clients in Bengaluru and Kerala.
+      </p>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <div class="card">
+        <h3>Co-Founder — The Mark Nest</h3>
+        <span class="meta">Bengaluru &amp; Kerala • Social Media Marketing &amp; Videography</span>
+        <p>Managing brand campaigns, Instagram growth, promotional reels, and client retainers for commercial hospitality and local businesses.</p>
+      </div>
+      <div class="card">
+        <h3>Business Development — Ekamarga Ventures Home Automations</h3>
+        <span class="meta">North Kerala • Smart Home Technologies</span>
+        <p>Promoting smart home automation solutions, executing project proposals, and collaborating with engineers, builders, and architects.</p>
+      </div>
+      <div class="card">
+        <h3>Cybersecurity Intern — Advanced Knowledge Services (Technovalley Software India Pvt. Ltd.)</h3>
+        <span class="meta">14-Month Practical Internship • Kochi</span>
+        <p>Built technical automation projects including Nmap scanning scripts and a Linux Privilege Escalation Automation Toolkit.</p>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects &amp; Certifications</h2>
+      <ul class="grid-list">
+        <li>
+          <strong>Home-Lab SOC (Wazuh 4.14 &amp; Sysmon)</strong><br />
+          Virtualized SOC lab on Kali Linux and Windows 10 VM (VirtualBox) for endpoint telemetry ingestion, custom detection rules, and attack simulation.
+        </li>
+        <li>
+          <strong>EC-Council Certified SOC Analyst (CSA v2)</strong><br />
+          Industry certification earned in November 2026 validating SIEM, incident response, and SOC monitoring skills.
+        </li>
+        <li>
+          <strong>PG Diploma in Information Security &amp; Digital Forensics</strong><br />
+          500-hour program completed in June 2026 with Grade A+ (975/1000).
+        </li>
+        <li>
+          <strong>Diploma in Penetration Testing</strong><br />
+          Completed in December 2025 alongside Cisco Cybersecurity certifications and NASSCOM FutureSkills Prime (Digital Engineering).
+        </li>
+      </ul>
+    </section>
+
+    <section id="skills">
+      <h2>Core Skills</h2>
+      <div class="tags">
+        <span>SOC Operations</span>
+        <span>Wazuh SIEM</span>
+        <span>VAPT</span>
+        <span>Digital Forensics</span>
+        <span>OSINT</span>
+        <span>Kali Linux</span>
+        <span>Python</span>
+        <span>C</span>
+        <span>Node.js &amp; Express</span>
+        <span>MongoDB</span>
+        <span>MySQL / Oracle SQL</span>
+        <span>Git &amp; GitHub</span>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact Me</h2>
+      <form id="contactForm">
+        <input type="text" id="name" placeholder="Your Name" required />
+        <input type="email" id="email" placeholder="Your Email" required />
+        <textarea id="message" rows="4" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+      <p id="status"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Albert Tom Joby &bull; Built with Node.js, Express &amp; MongoDB</p>
+  </footer>
+
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = document.getElementById('status');
+      const data = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        message: document.getElementById('message').value
+      };
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        const result = await res.json();
+        if (result.success) {
+          status.textContent = 'Message saved to MongoDB successfully!';
+          status.style.color = '#4ade80';
+          e.target.reset();
+        } else {
+          status.textContent = 'Error sending message.';
+          status.style.color = '#f87171';
+        }
+      } catch (err) {
+        status.textContent = 'Could not connect to server.';
+        status.style.color = '#f87171';
+      }
+    });
+  </script>
+</body>
+</html>
